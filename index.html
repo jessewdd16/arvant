@@ -17,6 +17,8 @@
       --accent: #22c55e;
       --accent-ink: #052e16;
       --soft: #f0fdf4;
+      --navy: #0a2463;
+      --navy-mid: #1d4ed8;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -28,14 +30,14 @@
       line-height: 1.6;
     }
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
@@ -66,14 +68,12 @@
       font-weight: 600;
     }
     .nav-links a:hover { color: var(--ink); }
-    .hero {
-      padding: 56px 0 36px;
-    }
+    .hero { padding: 48px 0 32px; }
     .hero-box {
       background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
       color: #ffffff;
       border-radius: 20px;
-      padding: 64px 36px;
+      padding: 60px 32px;
       text-align: center;
     }
     .badge {
@@ -116,10 +116,7 @@
       font-size: 15px;
       text-decoration: none;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: var(--accent-ink);
-    }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
     .btn-secondary {
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
@@ -136,24 +133,12 @@
     .section-sub {
       text-align: center;
       color: var(--muted);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto 32px;
     }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -176,6 +161,243 @@
       font-size: 14px;
       margin-bottom: 12px;
     }
+
+    /* ===== DASHBOARD SHOWCASE STYLES ===== */
+    .dash-shell {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 20px 45px -20px rgba(15, 23, 42, 0.22);
+    }
+    .dash-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+    }
+    .dash-title-wrap h3 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      color: var(--navy);
+    }
+    .dash-title-wrap span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .slicer-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .slicer-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+    .slicer-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .slicer-btn:hover { border-color: var(--navy); background: #eff6ff; }
+    .slicer-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+    .dash-top-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.45fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .dash-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .dash-panel-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin: 0 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .kpi-stack { display: grid; gap: 10px; }
+    .kpi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .kpi-row span { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .kpi-row strong { font-size: 18px; font-weight: 800; color: var(--navy); }
+    .kpi-row.accent strong { color: #15803d; }
+
+    /* Bar Chart */
+    .bar-chart {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 180px;
+      padding: 14px 6px 0;
+      border-bottom: 1px solid #cbd5e1;
+      background: repeating-linear-gradient(
+        to top,
+        transparent,
+        transparent 35px,
+        #f1f5f9 36px
+      );
+    }
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 4px;
+    }
+    .bar-val { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .bar-fill {
+      width: 68%;
+      min-height: 4px;
+      background: linear-gradient(180deg, #1d4ed8 0%, #0a2463 100%);
+      border-radius: 6px 6px 0 0;
+      transition: height 0.35s ease;
+    }
+    .bar-labels {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Donut Chart */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding-top: 6px;
+    }
+    .donut {
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(#16a34a 0% 49.3%, #0a2463 49.3% 100%);
+      transition: background 0.35s ease;
+    }
+    .donut-hole {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .donut-hole strong { font-size: 18px; color: var(--ink); line-height: 1.1; }
+    .donut-hole span { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .donut-legend {
+      display: flex;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* Tables */
+    .dash-tables {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-bottom: 1.5px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-high { background: #fee2e2; color: #991b1b; }
+    .pill-mid { background: #fef3c7; color: #92400e; }
+    .pill-low { background: #dcfce7; color: #166534; }
+    .dash-note {
+      margin: 14px 0 0;
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: right;
+    }
+
     .cta-box {
       background: var(--soft);
       border: 1px solid #bbf7d0;
@@ -186,17 +408,33 @@
     .cta-box h2 { margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 32px); }
     .cta-box p { margin: 0 auto 24px; max-width: 560px; color: var(--muted); }
     footer {
-      text-align: center;
+      background: #ffffff;
       color: var(--muted);
       font-size: 13px;
-      padding: 28px 0 44px;
+      padding: 24px 0;
       border-top: 1px solid var(--border);
       margin-top: 24px;
+    }
+    .footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-owner {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    @media (max-width: 920px) {
+      .dash-top-grid, .dash-tables { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .nav-links { display: none; }
       .hero-box { padding: 44px 20px; }
       .btn-primary, .btn-secondary { width: 100%; }
+      .dash-shell { padding: 14px; }
+      .footer-bar { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -207,6 +445,7 @@
       <nav class="nav-links">
         <a href="#problems">Problems</a>
         <a href="#services">Services</a>
+        <a href="#showcase">Live Demo</a>
         <a href="#process">Process</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -221,7 +460,7 @@
         <p>Excel consulting, automated reporting dashboards, and structured database processing built for teams that want faster answers without manual formula work.</p>
         <div class="actions">
           <a class="btn-primary" href="mailto:hello@arvant.example?subject=Excel%20Consulting%20Inquiry">Book a Free Consultation</a>
-          <a class="btn-secondary" href="#services">Explore Services</a>
+          <a class="btn-secondary" href="#showcase">View Live Dashboard</a>
         </div>
       </div>
     </div>
@@ -268,6 +507,101 @@
       </div>
     </section>
 
+    <section id="showcase">
+      <h2 class="section-title">Interactive Dashboard Showcase</h2>
+      <p class="section-sub">An example of how Arvant transforms raw procurement exports into a clean, executive-ready monitoring view. Click the <strong>Plant</strong> slicer below to filter live.</p>
+
+      <div class="dash-shell">
+        <div class="dash-topbar">
+          <div class="dash-title-wrap">
+            <h3>INDIRECT CAPEX PROCUREMENT MONITORING</h3>
+            <span>Interactive portfolio preview &middot; Illustrative sample data</span>
+          </div>
+          <div class="slicer-group" role="group" aria-label="Plant Filter">
+            <span class="slicer-label">Plant</span>
+            <button class="slicer-btn active" data-plant="all">All</button>
+            <button class="slicer-btn" data-plant="1000">1000</button>
+            <button class="slicer-btn" data-plant="1001">1001</button>
+            <button class="slicer-btn" data-plant="4000">4000</button>
+          </div>
+        </div>
+
+        <div class="dash-top-grid">
+          <div class="dash-panel">
+            <h4 class="dash-panel-title">Main KPIs Summary</h4>
+            <div class="kpi-stack">
+              <div class="kpi-row"><span>Pending PO</span><strong id="kpi-po">8</strong></div>
+              <div class="kpi-row"><span>Purchase Requisition</span><strong id="kpi-pr">29</strong></div>
+              <div class="kpi-row accent"><span>To Be Approval CapEx</span><strong id="kpi-capex">0</strong></div>
+              <div class="kpi-row"><span>PR Value</span><strong id="kpi-val">0</strong></div>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h4 class="dash-panel-title">PR Aging Graph <span style="font-weight:600;color:var(--muted);text-transform:none;">Days open</span></h4>
+            <div class="bar-chart" id="bar-chart"></div>
+            <div class="bar-labels">
+              <span>1–10</span><span>11–20</span><span>21–30</span><span>31–40</span><span>41–50</span><span>51–60</span>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h4 class="dash-panel-title">Pending PO Release vs POs</h4>
+            <div class="donut-wrap">
+              <div class="donut" id="donut-chart">
+                <div class="donut-hole">
+                  <strong id="donut-total">600</strong>
+                  <span>Total Docs</span>
+                </div>
+              </div>
+              <div class="donut-legend">
+                <span><i class="dot" style="background:#16a34a;"></i>Pending: <b id="leg-pending">296</b></span>
+                <span><i class="dot" style="background:#0a2463;"></i>Released: <b id="leg-released">304</b></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-tables">
+          <div class="dash-panel">
+            <h4 class="dash-panel-title">Purchase Requisition &amp; Aging</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PR No.</th>
+                    <th>Short Text</th>
+                    <th>Plant</th>
+                    <th>Group</th>
+                    <th>Aging</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-pr"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dash-panel">
+            <h4 class="dash-panel-title">PO on Process Approval</h4>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PO No.</th>
+                    <th>Description</th>
+                    <th>Vendor</th>
+                    <th>PR No.</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-po"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="dash-note">*Numbers and vendor labels shown are anonymized sample data for demonstration purposes.</p>
+      </div>
+    </section>
+
     <section id="process">
       <h2 class="section-title">How It Works</h2>
       <p class="section-sub">A simple, transparent process from messy export to finished workbook.</p>
@@ -307,7 +641,119 @@
   </main>
 
   <footer>
-    <div class="container">&copy; 2026 Arvant &middot; Excel Consulting, Dashboards &amp; Data Processing</div>
+    <div class="container footer-bar">
+      <div class="footer-owner">Owner: Jesse Widodo</div>
+      <div>&copy; 2026 Arvant &middot; Excel Consulting, Dashboards &amp; Data Processing</div>
+    </div>
   </footer>
+
+  <script>
+    const DATA = {
+      all: {
+        po: 8, pr: 29, capex: 0, val: 0,
+        aging: [10, 12, 5, 5, 1, 1],
+        pending: 296, released: 304,
+        prRows: [
+          ['PR-400101', 'CCTV Outdoor Network Upgrade', '1001', 'C11', 52],
+          ['PR-400114', 'NVR Rack Cabinet & Wiring Kit', '1001', 'C11', 42],
+          ['PR-400154', 'Industrial Check Valve Assembly', '1001', 'C12', 31],
+          ['PR-400192', 'Sanitary Elbow Fitting SS316L', '1000', 'C14', 25],
+          ['PR-400205', 'AC Inverter Unit 2 PK Split', '4000', 'C12', 17],
+          ['PR-400229', 'Conveyor Belt Drive Motor', '1000', 'C12', 8]
+        ],
+        poRows: [
+          ['PO-4400012', 'Vacuum Conveyor Module', 'Vendor Alpha Tech', 'PR-400088'],
+          ['PO-4400034', 'Smart Display Panel 55"', 'Vendor Beta Supply', 'PR-400091'],
+          ['PO-4400057', 'Cabinet Storage Unit Steel', 'Vendor Gamma Works', 'PR-400122'],
+          ['PO-4400073', 'Sanitary Pipe Fitting Set', 'Vendor Delta Indo', 'PR-400148']
+        ]
+      },
+      '1000': {
+        po: 3, pr: 11, capex: 0, val: 0,
+        aging: [4, 5, 2, 1, 0, 0],
+        pending: 112, released: 128,
+        prRows: [
+          ['PR-400192', 'Sanitary Elbow Fitting SS316L', '1000', 'C14', 25],
+          ['PR-400229', 'Conveyor Belt Drive Motor', '1000', 'C12', 8],
+          ['PR-400241', 'Flow Transmitter Sensor Unit', '1000', 'C14', 14]
+        ],
+        poRows: [
+          ['PO-4400073', 'Sanitary Pipe Fitting Set', 'Vendor Delta Indo', 'PR-400148']
+        ]
+      },
+      '1001': {
+        po: 4, pr: 14, capex: 0, val: 0,
+        aging: [5, 5, 2, 3, 1, 1],
+        pending: 144, released: 136,
+        prRows: [
+          ['PR-400101', 'CCTV Outdoor Network Upgrade', '1001', 'C11', 52],
+          ['PR-400114', 'NVR Rack Cabinet & Wiring Kit', '1001', 'C11', 42],
+          ['PR-400154', 'Industrial Check Valve Assembly', '1001', 'C12', 31]
+        ],
+        poRows: [
+          ['PO-4400012', 'Vacuum Conveyor Module', 'Vendor Alpha Tech', 'PR-400088'],
+          ['PO-4400057', 'Cabinet Storage Unit Steel', 'Vendor Gamma Works', 'PR-400122']
+        ]
+      },
+      '4000': {
+        po: 1, pr: 4, capex: 0, val: 0,
+        aging: [1, 2, 1, 1, 0, 0],
+        pending: 40, released: 40,
+        prRows: [
+          ['PR-400205', 'AC Inverter Unit 2 PK Split', '4000', 'C12', 17],
+          ['PR-400263', 'Portable External SSD 2 TB', '4000', 'C11', 11]
+        ],
+        poRows: [
+          ['PO-4400034', 'Smart Display Panel 55"', 'Vendor Beta Supply', 'PR-400091']
+        ]
+      }
+    };
+
+    function agingBadge(days) {
+      if (days >= 35) return `<span class="pill pill-high">${days} d</span>`;
+      if (days >= 15) return `<span class="pill pill-mid">${days} d</span>`;
+      return `<span class="pill pill-low">${days} d</span>`;
+    }
+
+    function render(plantKey) {
+      const d = DATA[plantKey];
+      document.getElementById('kpi-po').textContent = d.po;
+      document.getElementById('kpi-pr').textContent = d.pr;
+      document.getElementById('kpi-capex').textContent = d.capex;
+      document.getElementById('kpi-val').textContent = d.val;
+
+      const maxVal = Math.max(...d.aging, 1);
+      document.getElementById('bar-chart').innerHTML = d.aging.map(v => {
+        const pct = Math.max(4, Math.round((v / maxVal) * 82));
+        return `<div class="bar-col"><span class="bar-val">${v}</span><div class="bar-fill" style="height:${pct}%"></div></div>`;
+      }).join('');
+
+      const total = d.pending + d.released;
+      const pctPending = total ? ((d.pending / total) * 100).toFixed(1) : 0;
+      document.getElementById('donut-chart').style.background =
+        `conic-gradient(#16a34a 0% ${pctPending}%, #0a2463 ${pctPending}% 100%)`;
+      document.getElementById('donut-total').textContent = total;
+      document.getElementById('leg-pending').textContent = d.pending;
+      document.getElementById('leg-released').textContent = d.released;
+
+      document.getElementById('tbl-pr').innerHTML = d.prRows.map(r =>
+        `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${agingBadge(r[4])}</td></tr>`
+      ).join('');
+
+      document.getElementById('tbl-po').innerHTML = d.poRows.map(r =>
+        `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`
+      ).join('');
+    }
+
+    document.querySelectorAll('.slicer-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slicer-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        render(btn.dataset.plant);
+      });
+    });
+
+    render('all');
+  </script>
 </body>
 </html>
