@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Arvant — Excel Consulting, Dashboards &amp; Data Processing</title>
+  <meta name="description" content="Excel consulting, automated reporting dashboards, and structured database processing built for teams that want faster answers." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --forest: #14532d;
+      --forest-dark: #0f172a;
+      --accent: #22c55e;
+      --accent-ink: #052e16;
+      --soft: #f0fdf4;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .hero {
+      padding: 56px 0 36px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, var(--forest-dark) 0%, var(--forest) 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 64px 36px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      color: #bbf7d0;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 780px;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero-box p {
+      margin: 0 auto 28px;
+      max-width: 640px;
+      color: #e2e8f0;
+      font-size: 17px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .btn-secondary {
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    section { padding: 48px 0; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(24px, 3.5vw, 34px);
+      margin: 0 0 10px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .pain { border-left: 4px solid #16a34a; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+    .step {
+      display: inline-flex;
+      width: 32px;
+      height: 32px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .cta-box {
+      background: var(--soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 20px;
+      padding: 48px 28px;
+      text-align: center;
+    }
+    .cta-box h2 { margin: 0 0 10px; font-size: clamp(24px, 3.5vw, 32px); }
+    .cta-box p { margin: 0 auto 24px; max-width: 560px; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--border);
+      margin-top: 24px;
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-box { padding: 44px 20px; }
+      .btn-primary, .btn-secondary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">Arvant</a>
+      <nav class="nav-links">
+        <a href="#problems">Problems</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="hero-box">
+        <span class="badge">Arvant &bull; Excel Consulting</span>
+        <h1>Turn Messy Excel Spreadsheets Into Decision-Ready Dashboards</h1>
+        <p>Excel consulting, automated reporting dashboards, and structured database processing built for teams that want faster answers without manual formula work.</p>
+        <div class="actions">
+          <a class="btn-primary" href="mailto:hello@arvant.example?subject=Excel%20Consulting%20Inquiry">Book a Free Consultation</a>
+          <a class="btn-secondary" href="#services">Explore Services</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="problems">
+      <h2 class="section-title">Sound Familiar?</h2>
+      <p class="section-sub">Most teams lose hours every week fighting fragile workbooks instead of acting on the numbers.</p>
+      <div class="grid-3">
+        <div class="card pain">
+          <h3>Manual Copy-Paste</h3>
+          <p>Monthly and weekly reports still rely on repetitive copying and break easily from human error.</p>
+        </div>
+        <div class="card pain">
+          <h3>Slow, Lagging Files</h3>
+          <p>Workbooks freeze under stacked formulas, volatile functions, and tens of thousands of raw rows.</p>
+        </div>
+        <div class="card pain">
+          <h3>Scattered Data</h3>
+          <p>Critical numbers are split across disconnected sheets and exports, hiding the bigger picture.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Core Services</h2>
+      <p class="section-sub">Structured, maintainable Excel systems tailored to your workflow—not throwaway templates.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Excel Dashboards &amp; KPI Reporting</h3>
+          <p>Interactive dashboards for sales, inventory, finance, and procurement that refresh cleanly as new data arrives.</p>
+        </div>
+        <div class="card">
+          <h3>Excel Databases &amp; Data Cleaning</h3>
+          <p>Consolidating, normalizing, and structuring raw exports into reliable tables using Power Query and Data Models.</p>
+        </div>
+        <div class="card">
+          <h3>Report Automation &amp; Macros</h3>
+          <p>Cutting hours of repetitive work by automating ingestion, reconciliation, formatting, and PDF/workbook exports.</p>
+        </div>
+        <div class="card">
+          <h3>Business Data Analysis</h3>
+          <p>Variance tracking, trend diagnostics, practical forecasting, and cost breakdowns ready for leadership reviews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-sub">A simple, transparent process from messy export to finished workbook.</p>
+      <div class="grid-4">
+        <div class="card">
+          <span class="step">1</span>
+          <h3>Scope &amp; Brief</h3>
+          <p>Share the reporting bottleneck, target KPIs, and timeline.</p>
+        </div>
+        <div class="card">
+          <span class="step">2</span>
+          <h3>Sample Audit &amp; Quote</h3>
+          <p>Send a sample workbook (anonymized or dummy data works) for scope and pricing.</p>
+        </div>
+        <div class="card">
+          <span class="step">3</span>
+          <h3>Build &amp; Review</h3>
+          <p>Test a working draft, check edge cases, and refine layout and logic.</p>
+        </div>
+        <div class="card">
+          <span class="step">4</span>
+          <h3>Handoff &amp; Guide</h3>
+          <p>Receive the finalized workbook with a concise refresh and maintenance guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <h2>Ready to Cut Reporting Time and Clean Up Your Data?</h2>
+        <p>Walk through your current workflow in a short intro message or call—no obligation.</p>
+        <div class="actions">
+          <a class="btn-primary" href="mailto:hello@arvant.example?subject=Project%20Brief%20-%20Arvant">Contact Arvant</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">&copy; 2026 Arvant &middot; Excel Consulting, Dashboards &amp; Data Processing</div>
+  </footer>
+</body>
+</html>
